@@ -8,11 +8,10 @@
   <!-- Tailwind CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    /* hide scrollbar for horizontal carousels */
     .scrollbar-hide::-webkit-scrollbar { display: none; }
     .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
-    /* slider transitions */
-    .slide { transition: transform 0.5s ease-in-out; }
+    .slide { transition: transform 0.6s ease-in-out; }
+    .btn { @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg font-semibold; }
   </style>
 </head>
 <body class="bg-black text-white font-sans selection:bg-red-600 selection:text-white">
@@ -42,31 +41,42 @@
     </div>
   </header>
 
-  <!-- Hero Slider -->
-  <section class="relative overflow-hidden">
-    <div id="slider" class="relative max-w-7xl mx-auto h-[240px] sm:h-[320px] md:h-[420px] lg:h-[520px]">
+  <!-- HERO HEADER SLIDER (Full Width) -->
+  <section class="relative w-full overflow-hidden">
+    <div id="slider" class="relative w-full h-[320px] sm:h-[420px] md:h-[560px] lg:h-[640px]">
       <div class="absolute inset-0 flex">
         <!-- slides -->
-        <div class="slide min-w-full bg-center bg-cover" style="background-image:url('https://images.unsplash.com/photo-1517604931442-7e0c8ed2963f?q=80&w=1400&auto=format&fit=crop');"></div>
-        <div class="slide min-w-full bg-center bg-cover" style="background-image:url('https://images.unsplash.com/photo-1517602302552-471fe67acf66?q=80&w=1400&auto=format&fit=crop');"></div>
-        <div class="slide min-w-full bg-center bg-cover" style="background-image:url('https://images.unsplash.com/photo-1497015289639-54688650d173?q=80&w=1400&auto=format&fit=crop');"></div>
+        <div class="slide min-w-full bg-center bg-cover" style="background-image:url('https://images.unsplash.com/photo-1517604931442-7e0c8ed2963f?q=80&w=1600&auto=format&fit=crop');"></div>
+        <div class="slide min-w-full bg-center bg-cover" style="background-image:url('https://images.unsplash.com/photo-1517602302552-471fe67acf66?q=80&w=1600&auto=format&fit=crop');"></div>
+        <div class="slide min-w-full bg-center bg-cover" style="background-image:url('https://images.unsplash.com/photo-1497015289639-54688650d173?q=80&w=1600&auto=format&fit=crop');"></div>
       </div>
+
       <!-- overlay gradient -->
-      <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent"></div>
-      <!-- text -->
-      <div class="absolute bottom-6 left-6 right-6 max-w-7xl mx-auto">
-        <h2 class="text-2xl md:text-4xl font-extrabold">Streaming Film & Series Terbaru</h2>
-        <p class="text-sm md:text-base text-zinc-200 mt-1">Nikmati konten terbaru dengan kualitas terbaik.</p>
+      <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent"></div>
+
+      <!-- dynamic caption -->
+      <div class="absolute bottom-8 left-6 right-6 max-w-7xl mx-auto">
+        <div class="max-w-2xl">
+          <span id="capTag" class="inline-block bg-red-600/90 text-white text-xs font-bold px-2 py-1 rounded">FEATURED</span>
+          <h1 id="capTitle" class="mt-2 text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight">Judul Film Unggulan</h1>
+          <p id="capMeta" class="text-sm sm:text-base text-zinc-200 mt-2">2025 • Action, Thriller • 2j 10m</p>
+          <div class="mt-4 flex flex-wrap gap-3">
+            <a id="btnWatch" href="#movies" class="bg-red-600 hover:bg-red-700 px-4 py-2 rounded-lg font-semibold active:scale-95">Tonton Sekarang</a>
+            <a id="btnDetail" href="#series" class="bg-zinc-800 hover:bg-zinc-700 px-4 py-2 rounded-lg font-semibold active:scale-95">Detail</a>
+          </div>
+        </div>
       </div>
+
       <!-- controls -->
       <button id="prevBtn" aria-label="Sebelumnya" class="absolute left-3 top-1/2 -translate-y-1/2 bg-black/40 hover:bg-black/60 px-3 py-2 rounded-full">❮</button>
       <button id="nextBtn" aria-label="Berikutnya" class="absolute right-3 top-1/2 -translate-y-1/2 bg-black/40 hover:bg-black/60 px-3 py-2 rounded-full">❯</button>
+
       <!-- dots -->
       <div id="dots" class="absolute bottom-3 left-0 right-0 flex justify-center gap-2"></div>
     </div>
   </section>
 
-  <!-- Sections -->
+  <!-- CONTENT SECTIONS -->
   <main class="max-w-7xl mx-auto px-4 py-8 space-y-10">
     <!-- Film Terbaru -->
     <section id="movies">
@@ -344,7 +354,7 @@
       <div>
         <h4 class="font-semibold text-white mb-2">Kategori</h4>
         <ul class="space-y-1 text-sm">
-          <li>Action</li><li>Comedy</li><li>Drama</li><li>Horror</li><li>Sci‑Fi</li>
+          <li>Action</li><li>Comedy</li><li>Drama</li><li>Horror</li><li>Sci-Fi</li>
         </ul>
       </div>
       <div>

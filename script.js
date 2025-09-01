@@ -1,9 +1,15 @@
-// NJLIX slider & UI interactions
+// NJLIX enhanced hero slider & UI interactions
 const menuBtn = document.getElementById('menuBtn');
 const mobileMenu = document.getElementById('mobileMenu');
 if (menuBtn) menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
 
-// Slider
+// Slider meta for captions
+const SLIDES = [
+  { title: "The Last Horizon", meta: "2025 • Sci‑Fi, Adventure • 2j 10m", watch: "#movies", detail: "#series" },
+  { title: "Shadow Protocol", meta: "2025 • Action, Thriller • 1j 58m", watch: "#movies", detail: "#series" },
+  { title: "City of Echoes", meta: "2025 • Drama, Mystery • 2j 05m", watch: "#movies", detail: "#series" },
+];
+
 (function () {
   const slider = document.getElementById('slider');
   if (!slider) return;
@@ -14,6 +20,11 @@ if (menuBtn) menuBtn.addEventListener('click', () => mobileMenu.classList.toggle
   const nextBtn = document.getElementById('nextBtn');
   const dotsWrap = document.getElementById('dots');
 
+  const capTitle = document.getElementById('capTitle');
+  const capMeta  = document.getElementById('capMeta');
+  const btnWatch = document.getElementById('btnWatch');
+  const btnDetail= document.getElementById('btnDetail');
+
   let index = 0;
   let timer = null;
   let startX = 0;
@@ -23,11 +34,19 @@ if (menuBtn) menuBtn.addEventListener('click', () => mobileMenu.classList.toggle
   // create dots
   slides.forEach((_, i) => {
     const dot = document.createElement('button');
-    dot.className = 'w-2.5 h-2.5 rounded-full bg-white/50 hover:bg-white';
+    dot.className = 'w-2.5 h-2.5 rounded-full bg-white/50 hover:bg-white transition';
     dot.setAttribute('aria-label', 'slide ' + (i + 1));
     dot.addEventListener('click', () => goTo(i));
     dotsWrap.appendChild(dot);
   });
+
+  function setCaption(i) {
+    const data = SLIDES[i % SLIDES.length] || SLIDES[0];
+    capTitle.textContent = data.title;
+    capMeta.textContent = data.meta;
+    btnWatch.href = data.watch;
+    btnDetail.href = data.detail;
+  }
 
   function update() {
     track.style.transform = `translateX(-${index * 100}%)`;
@@ -37,6 +56,7 @@ if (menuBtn) menuBtn.addEventListener('click', () => mobileMenu.classList.toggle
       d.classList.toggle('bg-white', i === index);
       d.classList.toggle('bg-white/50', i !== index);
     });
+    setCaption(index);
   }
 
   function goTo(i) {
@@ -49,8 +69,8 @@ if (menuBtn) menuBtn.addEventListener('click', () => mobileMenu.classList.toggle
   function prev() { goTo(index - 1); }
 
   function start() { timer = setInterval(next, interval); }
-  function stop() { if (timer) clearInterval(timer); }
-  function restart() { stop(); start(); }
+  function stop()  { if (timer) clearInterval(timer); }
+  function restart(){ stop(); start(); }
 
   // touch swipe
   track.addEventListener('touchstart', (e) => {
@@ -67,7 +87,7 @@ if (menuBtn) menuBtn.addEventListener('click', () => mobileMenu.classList.toggle
     if (Math.abs(deltaX) > 40) {
       if (deltaX < 0) next(); else prev();
     } else {
-      start(); // resume if no swipe
+      start();
     }
   });
 
