@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NJLIX — Streaming Film & Series</title>
+  <meta name="description" content="NJLIX — Streaming film, series, anime, dan drakor terbaru.">
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* hide scrollbar for horizontal carousels */
+    .scrollbar-hide::-webkit-scrollbar { display: none; }
+    .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+    /* slider transitions */
+    .slide { transition: transform 0.5s ease-in-out; }
+  </style>
+</head>
+<body class="bg-black text-white font-sans selection:bg-red-600 selection:text-white">
+  <!-- Navbar -->
+  <header class="bg-zinc-900/90 backdrop-blur sticky top-0 z-50 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2">
+        <span class="block w-8 h-8 bg-red-600 rounded"></span>
+        <span class="text-2xl font-extrabold tracking-wide text-red-500">NJLIX</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm">
+        <a class="hover:text-red-400" href="#movies">Movies</a>
+        <a class="hover:text-red-400" href="#series">TV Series</a>
+        <a class="hover:text-red-400" href="#anime">Anime</a>
+        <a class="hover:text-red-400" href="#drakor">Drama Korea</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <input type="search" placeholder="Cari judul..." class="hidden md:block bg-zinc-800 rounded px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-red-600"/>
+        <button id="menuBtn" class="md:hidden p-2 rounded bg-zinc-800 active:scale-95">☰</button>
+      </div>
+    </div>
+    <div id="mobileMenu" class="hidden md:hidden px-4 pb-3 space-y-2 text-sm">
+      <a class="block hover:text-red-400" href="#movies">Movies</a>
+      <a class="block hover:text-red-400" href="#series">TV Series</a>
+      <a class="block hover:text-red-400" href="#anime">Anime</a>
+      <a class="block hover:text-red-400" href="#drakor">Drama Korea</a>
+    </div>
+  </header>
+
+  <!-- Hero Slider -->
+  <section class="relative overflow-hidden">
+    <div id="slider" class="relative max-w-7xl mx-auto h-[240px] sm:h-[320px] md:h-[420px] lg:h-[520px]">
+      <div class="absolute inset-0 flex">
+        <!-- slides -->
+        <div class="slide min-w-full bg-center bg-cover" style="background-image:url('https://images.unsplash.com/photo-1517604931442-7e0c8ed2963f?q=80&w=1400&auto=format&fit=crop');"></div>
+        <div class="slide min-w-full bg-center bg-cover" style="background-image:url('https://images.unsplash.com/photo-1517602302552-471fe67acf66?q=80&w=1400&auto=format&fit=crop');"></div>
+        <div class="slide min-w-full bg-center bg-cover" style="background-image:url('https://images.unsplash.com/photo-1497015289639-54688650d173?q=80&w=1400&auto=format&fit=crop');"></div>
+      </div>
+      <!-- overlay gradient -->
+      <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent"></div>
+      <!-- text -->
+      <div class="absolute bottom-6 left-6 right-6 max-w-7xl mx-auto">
+        <h2 class="text-2xl md:text-4xl font-extrabold">Streaming Film & Series Terbaru</h2>
+        <p class="text-sm md:text-base text-zinc-200 mt-1">Nikmati konten terbaru dengan kualitas terbaik.</p>
+      </div>
+      <!-- controls -->
+      <button id="prevBtn" aria-label="Sebelumnya" class="absolute left-3 top-1/2 -translate-y-1/2 bg-black/40 hover:bg-black/60 px-3 py-2 rounded-full">❮</button>
+      <button id="nextBtn" aria-label="Berikutnya" class="absolute right-3 top-1/2 -translate-y-1/2 bg-black/40 hover:bg-black/60 px-3 py-2 rounded-full">❯</button>
+      <!-- dots -->
+      <div id="dots" class="absolute bottom-3 left-0 right-0 flex justify-center gap-2"></div>
+    </div>
+  </section>
+
+  <!-- Sections -->
+  <main class="max-w-7xl mx-auto px-4 py-8 space-y-10">
+    <!-- Film Terbaru -->
+    <section id="movies">
+      <h3 class="text-xl font-bold mb-4 border-l-4 border-red-600 pl-3">🎬 Film Terbaru</h3>
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
+        
+    <article class="bg-zinc-800 rounded-lg overflow-hidden hover:-translate-y-1 transition shadow">
+      <div class="relative">
+        <img src="https://picsum.photos/seed/poster1/300/420" alt="Together (2025)" class="w-full h-56 object-cover"/>
+        <span class="absolute top-2 left-2 bg-red-600 text-xs font-semibold px-2 py-0.5 rounded">WEBDL</span>
+      </div>
+      <div class="p-2">
+        <p class="text-sm line-clamp-2">Together (2025)</p>
+        <p class="text-[11px] text-zinc-400">2025</p>
+      </div>
+    </article>
+    
+
+    <article class="bg-zinc-800 rounded-lg overflow-hidden hover:-translate-y-1 transition shadow">
+      <div class="relative">
+        <img src="https://picsum.photos/seed/poster2/300/420" alt="I Know What You Did Last Summer (2025)" class="w-full h-56 object-cover"/>
+        <span class="absolute top-2 left-2 bg-red-600 text-xs font-semibold px-2 py-0.5 rounded">WEBDL</span>
+      </div>
+      <div class="p-2">
+        <p class="text-sm line-clamp-2">I Know What You Did Last Summer (2025)</p>
+        <p class="text-[11px] text-zinc-400">2025</p>
+      </div>
+    </article>
+    
+
+    <article class="bg-zinc-800 rounded-lg overflow-hidden hover:-translate-y-1 transition shadow">
+      <div class="relative">
+        <img src="https://picsum.photos/seed/poster3/300/420" alt="Red Sonja (2025)" class="w-full h-56 object-cover"/>
+        <span class="absolute top-2 left-2 bg-red-600 text-xs font-semibold px-2 py-0.5 rounded">WEBDL</span>
+      </div>
+      <div class="p-2">
+        <p class="text-sm line-clamp-2">Red Sonja (2025)</p>
+        <p class="text-[11px] text-zinc-400">2025</p>
+      </div>
+    </article>
+    
+
+    <article class="bg-zinc-800 rounded-lg overflow-hidden hover:-translate-y-1 transition shadow">
+      <div class="relative">
+        <img src="https://picsum.photos/seed/poster4/300/420" alt="She Rides Shotgun (2025)" class="w-full h-56 object-cover"/>
+        <span class="absolute top-2 left-2 bg-red-600 text-xs font-semibold px-2 py-0.5 rounded">WEBDL</span>
+      </div>
+      <div class="p-2">
+        <p class="text-sm line-clamp-2">She Rides Shotgun (2025)</p>
+        <p class="text-[11px] text-zinc-400">2025</p>
+      </div>
+    </article>
+    
+
+    <article class="bg-zinc-800 rounded-lg overflow-hidden hover:-translate-y-1 transition shadow">
+      <div class="relative">
+        <img src="https://picsum.photos/seed/poster5/300/420" alt="Oh, Hi! (2025)" class="w-full h-56 object-cover"/>
+        <span class="absolute top-2 left-2 bg-red-600 text-xs font-semibold px-2 py-0.5 rounded">WEBDL</span>
+      </div>
+      <div class="p-2">
+        <p class="text-sm line-clamp-2">Oh, Hi! (2025)</p>
+        <p class="text-[11px] text-zinc-400">2025</p>
+      </div>
+    </article>
+    
+
+    <article class="bg-zinc-800 rounded-lg overflow-hidden hover:-translate-y-1 transition shadow">
+      <div class="relative">
+        <img src="https://picsum.photos/seed/poster6/300/420" alt="The Bad Guys 2 (2025)" class="w-full h-56 object-cover"/>
+        <span class="absolute top-2 left-2 bg-red-600 text-xs font-semibold px-2 py-0.5 rounded">WEBDL</span>
+      </div>
+      <div class="p-2">
+        <p class="text-sm line-clamp-2">The Bad Guys 2 (2025)</p>
+        <p class="text-[11px] text-zinc-400">2025</p>
+      </div>
+    </article>
+    
+
+    <article class="bg-zinc-800 rounded-lg overflow-hidden hover:-translate-y-1 transition shadow">
+      <div class="relative">
+        <img src="https://picsum.photos/seed/poster7/300/420" alt="Materialists (2025)" class="w-full h-56 object-cover"/>
+        <span class="absolute top-2 left-2 bg-red-600 text-xs font-semibold px-2 py-0.5 rounded">WEBDL</span>
+      </div>
+      <div class="p-2">
+        <p class="text-sm line-clamp-2">Materialists (2025)</p>
+        <p class="text-[11px] text-zinc-400">2025</p>
+      </div>
+    </article>
+    
+
+    <article class="bg-zinc-800 rounded-lg overflow-hidden hover:-translate-y-1 transition shadow">
+      <div class="relative">
+        <img src="https://picsum.photos/seed/poster8/300/420" alt="Trigger (2025)" class="w-full h-56 object-cover"/>
+        <span class="absolute top-2 left-2 bg-red-600 text-xs font-semibold px-2 py-0.5 rounded">WEBDL</span>
+      </div>
+      <div class="p-2">
+        <p class="text-sm line-clamp-2">Trigger (2025)</p>
+        <p class="text-[11px] text-zinc-400">2025</p>
+      </div>
+    </article>
+    
+
+    <article class="bg-zinc-800 rounded-lg overflow-hidden hover:-translate-y-1 transition shadow">
+      <div class="relative">
+        <img src="https://picsum.photos/seed/poster9/300/420" alt="Jurassic World Reborn (2025)" class="w-full h-56 object-cover"/>
+        <span class="absolute top-2 left-2 bg-red-600 text-xs font-semibold px-2 py-0.5 rounded">WEBDL</span>
+      </div>
+      <div class="p-2">
+        <p class="text-sm line-clamp-2">Jurassic World Reborn (2025)</p>
+        <p class="text-[11px] text-zinc-400">2025</p>
+      </div>
+    </article>
+    
+
+    <article class="bg-zinc-800 rounded-lg overflow-hidden hover:-translate-y-1 transition shadow">
+      <div class="relative">
+        <img src="https://picsum.photos/seed/poster10/300/420" alt="Ne Zha 2 (2025)" class="w-full h-56 object-cover"/>
+        <span class="absolute top-2 left-2 bg-red-600 text-xs font-semibold px-2 py-0.5 rounded">WEBDL</span>
+      </div>
+      <div class="p-2">
+        <p class="text-sm line-clamp-2">Ne Zha 2 (2025)</p>
+        <p class="text-[11px] text-zinc-400">2025</p>
+      </div>
+    </article>
+    
+      </div>
+    </section>
+
+    <!-- Drama Korea -->
+    <section id="drakor">
+      <h3 class="text-xl font-bold mb-4 border-l-4 border-red-600 pl-3">🇰🇷 Drama Korea</h3>
+      <div class="flex gap-4 overflow-x-auto scrollbar-hide pb-2">
+        
+    <div class="min-w-[140px]">
+      <img src="https://picsum.photos/seed/card1/300/420" alt="Aema (2025)" class="w-full h-44 object-cover rounded-lg shadow"/>
+      <p class="text-sm mt-1 line-clamp-2">Aema (2025)</p>
+    </div>
+    
+
+    <div class="min-w-[140px]">
+      <img src="https://picsum.photos/seed/card2/300/420" alt="My Troublesome Star" class="w-full h-44 object-cover rounded-lg shadow"/>
+      <p class="text-sm mt-1 line-clamp-2">My Troublesome Star</p>
+    </div>
+    
+
+    <div class="min-w-[140px]">
+      <img src="https://picsum.photos/seed/card3/300/420" alt="Blend Feelings (2025)" class="w-full h-44 object-cover rounded-lg shadow"/>
+      <p class="text-sm mt-1 line-clamp-2">Blend Feelings (2025)</p>
+    </div>
+    
+
+    <div class="min-w-[140px]">
+      <img src="https://picsum.photos/seed/card4/300/420" alt="Bon Appétit, Your Majesty" class="w-full h-44 object-cover rounded-lg shadow"/>
+      <p class="text-sm mt-1 line-clamp-2">Bon Appétit, Your Majesty</p>
+    </div>
+    
+
+    <div class="min-w-[140px]">
+      <img src="https://picsum.photos/seed/card5/300/420" alt="Twelve (2025)" class="w-full h-44 object-cover rounded-lg shadow"/>
+      <p class="text-sm mt-1 line-clamp-2">Twelve (2025)</p>
+    </div>
+    
+      </div>
+    </section>
+
+    <!-- Anime -->
+    <section id="anime">
+      <h3 class="text-xl font-bold mb-4 border-l-4 border-red-600 pl-3">🧩 Anime</h3>
+      <div class="flex gap-4 overflow-x-auto scrollbar-hide pb-2">
+        
+    <div class="min-w-[140px]">
+      <img src="https://picsum.photos/seed/card10/300/420" alt="Neon Genesis Evangelion" class="w-full h-44 object-cover rounded-lg shadow"/>
+      <p class="text-sm mt-1 line-clamp-2">Neon Genesis Evangelion</p>
+    </div>
+    
+
+    <div class="min-w-[140px]">
+      <img src="https://picsum.photos/seed/card11/300/420" alt="Nukitashi the Animation" class="w-full h-44 object-cover rounded-lg shadow"/>
+      <p class="text-sm mt-1 line-clamp-2">Nukitashi the Animation</p>
+    </div>
+    
+
+    <div class="min-w-[140px]">
+      <img src="https://picsum.photos/seed/card12/300/420" alt="Shinju Family Chronicles" class="w-full h-44 object-cover rounded-lg shadow"/>
+      <p class="text-sm mt-1 line-clamp-2">Shinju Family Chronicles</p>
+    </div>
+    
+
+    <div class="min-w-[140px]">
+      <img src="https://picsum.photos/seed/card13/300/420" alt="Crayon Shin-chan: Invincible Pen" class="w-full h-44 object-cover rounded-lg shadow"/>
+      <p class="text-sm mt-1 line-clamp-2">Crayon Shin-chan: Invincible Pen</p>
+    </div>
+    
+      </div>
+    </section>
+
+    <!-- Serial TV -->
+    <section id="series">
+      <h3 class="text-xl font-bold mb-4 border-l-4 border-red-600 pl-3">📺 Serial TV</h3>
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
+        
+    <article class="bg-zinc-800 rounded-lg overflow-hidden hover:-translate-y-1 transition shadow">
+      <div class="relative">
+        <img src="https://picsum.photos/seed/poster20/300/420" alt="KPOPPED (2025)" class="w-full h-56 object-cover"/>
+        <span class="absolute top-2 left-2 bg-red-600 text-xs font-semibold px-2 py-0.5 rounded">WEBDL</span>
+      </div>
+      <div class="p-2">
+        <p class="text-sm line-clamp-2">KPOPPED (2025)</p>
+        <p class="text-[11px] text-zinc-400">2025</p>
+      </div>
+    </article>
+    
+
+    <article class="bg-zinc-800 rounded-lg overflow-hidden hover:-translate-y-1 transition shadow">
+      <div class="relative">
+        <img src="https://picsum.photos/seed/poster21/300/420" alt="Two Graves (2025)" class="w-full h-56 object-cover"/>
+        <span class="absolute top-2 left-2 bg-red-600 text-xs font-semibold px-2 py-0.5 rounded">WEBDL</span>
+      </div>
+      <div class="p-2">
+        <p class="text-sm line-clamp-2">Two Graves (2025)</p>
+        <p class="text-[11px] text-zinc-400">2025</p>
+      </div>
+    </article>
+    
+
+    <article class="bg-zinc-800 rounded-lg overflow-hidden hover:-translate-y-1 transition shadow">
+      <div class="relative">
+        <img src="https://picsum.photos/seed/poster22/300/420" alt="Katrina: Come Hell and High Water (2025)" class="w-full h-56 object-cover"/>
+        <span class="absolute top-2 left-2 bg-red-600 text-xs font-semibold px-2 py-0.5 rounded">WEBDL</span>
+      </div>
+      <div class="p-2">
+        <p class="text-sm line-clamp-2">Katrina: Come Hell and High Water (2025)</p>
+        <p class="text-[11px] text-zinc-400">2025</p>
+      </div>
+    </article>
+    
+
+    <article class="bg-zinc-800 rounded-lg overflow-hidden hover:-translate-y-1 transition shadow">
+      <div class="relative">
+        <img src="https://picsum.photos/seed/poster23/300/420" alt="First Love (2025)" class="w-full h-56 object-cover"/>
+        <span class="absolute top-2 left-2 bg-red-600 text-xs font-semibold px-2 py-0.5 rounded">WEBDL</span>
+      </div>
+      <div class="p-2">
+        <p class="text-sm line-clamp-2">First Love (2025)</p>
+        <p class="text-[11px] text-zinc-400">2025</p>
+      </div>
+    </article>
+    
+
+    <article class="bg-zinc-800 rounded-lg overflow-hidden hover:-translate-y-1 transition shadow">
+      <div class="relative">
+        <img src="https://picsum.photos/seed/poster24/300/420" alt="Wedding Season (2022)" class="w-full h-56 object-cover"/>
+        <span class="absolute top-2 left-2 bg-red-600 text-xs font-semibold px-2 py-0.5 rounded">WEBDL</span>
+      </div>
+      <div class="p-2">
+        <p class="text-sm line-clamp-2">Wedding Season (2022)</p>
+        <p class="text-[11px] text-zinc-400">2025</p>
+      </div>
+    </article>
+    
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-zinc-900 text-gray-400">
+    <div class="max-w-7xl mx-auto px-4 py-10 grid md:grid-cols-3 gap-6">
+      <div>
+        <div class="text-2xl font-extrabold text-red-500">NJLIX</div>
+        <p class="text-sm mt-2 leading-relaxed">
+          NJLIX adalah platform tampilan demo untuk katalog film, series, anime, dan drakor.
+          Desain modern, cepat, dan responsif untuk PC dan Mobile.
+        </p>
+      </div>
+      <div>
+        <h4 class="font-semibold text-white mb-2">Kategori</h4>
+        <ul class="space-y-1 text-sm">
+          <li>Action</li><li>Comedy</li><li>Drama</li><li>Horror</li><li>Sci‑Fi</li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-semibold text-white mb-2">Ikuti Kami</h4>
+        <div class="flex gap-4 text-sm">
+          <a href="#" class="hover:text-white">Discord</a>
+          <a href="#" class="hover:text-white">Telegram</a>
+          <a href="#" class="hover:text-white">Instagram</a>
+        </div>
+      </div>
+    </div>
+    <div class="text-center text-xs py-4 border-t border-zinc-800">
+      © 2025 NJLIX. All rights reserved.
+    </div>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>
